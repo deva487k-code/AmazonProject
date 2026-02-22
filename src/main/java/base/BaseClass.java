@@ -25,6 +25,7 @@ import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 
@@ -100,14 +101,19 @@ public class BaseClass {
 				return;
 			}
 		}
-		System.out.println("after launching the browser");
-
 		driver.manage().deleteAllCookies();
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 		driver.manage().window().maximize();
-		driver.get(pt.getProperty("url"));
+//		driver.get(pt.getProperty("url"));
+//		System.out.println("after launching the browser");
 	}
-
+	
+	@BeforeMethod
+	public void driverlaunch() {
+		driver.get(pt.getProperty("url"));
+		System.out.println("after launching the browser");
+	}
+	
 	@AfterClass(groups = { "sanity", "regression", "master" })
 	public void teardown() throws InterruptedException {
 		Thread.sleep(2000);

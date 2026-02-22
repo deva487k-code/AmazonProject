@@ -24,4 +24,13 @@ public class LoggedPage extends BasePage {
 		}
 	}
 
+	public boolean isMyAccExist() {
+		try {
+			return textdeva.isDisplayed();
+		} catch (Exception e) {
+			return false;
+		}
+
+	}
+
 }

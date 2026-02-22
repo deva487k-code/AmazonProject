@@ -11,10 +11,10 @@
 		<parameter name="browser" value="chrome" />
 
 		<classes>
-			<class name="testCases.TC001_AccountRegisration" />
+		    <class name="testCases.TC001_AccountRegisration" />
 			<class name="testCases.TC002_Login" />
 			<class name="testCases.TC003_AddToCart" />
-			<class name=""></class>
+			<class name="testCases.TC004_LoginDataDriver"/>
 		</classes>
 	</test>
 </suite>

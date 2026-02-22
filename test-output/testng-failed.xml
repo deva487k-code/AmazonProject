@@ -8,13 +8,14 @@
     <parameter name="os" value="windows"/>
     <parameter name="browser" value="chrome"/>
     <classes>
-      <class name="testCases.TC003_AddToCart">
+      <class name="testCases.TC004_LoginDataDriver">
         <methods>
           <include name="teardown"/>
-          <include name="AddToCart"/>
           <include name="setup"/>
+          <include name="driverlaunch"/>
+          <include name="verify_loginDDT" invocation-numbers="3 4"/>
         </methods>
-      </class> <!-- testCases.TC003_AddToCart -->
+      </class> <!-- testCases.TC004_LoginDataDriver -->
     </classes>
   </test> <!-- Testng(failed) -->
 </suite> <!-- Failed suite [amazon] -->

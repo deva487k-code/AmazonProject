@@ -4,25 +4,22 @@ import java.io.IOException;
 import org.testng.annotations.DataProvider;
 
 public class DataProviders {
-
 	@DataProvider(name = "LoginData")
 	public String[][] getData() throws IOException {
 
-		String Path = ".\\testData\\Book5.xlsx";
+	    String path = ".\\test-Data\\Book5.xlsx";
+	    ExcelUtility excel = new ExcelUtility(path);
 
-		ExcelUtility excell = new ExcelUtility(Path);
+	    int rows = excel.getRowCount("Sheet1");
+	    int cols = excel.getCellCount("Sheet1", 1);
 
-		int totalrows = excell.getRowCount("Sheet1") + 1;
-		int totalcolum = excell.getCellCount("Sheet1", 1);
+	    String data[][] = new String[rows][cols];
 
-		String logindata[][] = new String[totalrows][totalcolum];
-
-		for (int i = 1; i < totalrows; i++) {
-			for (int j = 0; j < totalcolum; j++) {
-				logindata[i - 1][j] = excell.getCellData("Sheet1", i, j);
-			}
-		}
-
-		return logindata;
+	    for (int i = 1; i <= rows; i++) {
+	        for (int j = 0; j < cols; j++) {
+	            data[i - 1][j] = excel.getCellData("Sheet1", i, j);
+	        }
+	    }
+	    return data;
 	}
 }

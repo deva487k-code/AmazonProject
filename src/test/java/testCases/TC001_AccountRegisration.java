@@ -13,12 +13,13 @@ public class TC001_AccountRegisration extends BaseClass {
 
 	@Test
 	public void verifyregister() {
+		logger.info("***STARTING ACCOUNT REGISTER TEST***");
 		try {
 			HomePage hp = new HomePage(driver);
 			hp.clickRegisterLink();
 
 			RegisterPage rp = new RegisterPage(driver);
-			rp.setemail(pt.getProperty("Remail"));
+			rp.setEmail(pt.getProperty("Remail"));
 			rp.clickcontine();
 
 			Registerpage2 rp2 = new Registerpage2(driver);
@@ -31,10 +32,10 @@ public class TC001_AccountRegisration extends BaseClass {
 			rp3.clickContinu();
 
 		} catch (Exception e) {
-			logger.error("test failed", e);
-			logger.debug("debug logs");
-			Assert.fail();
+			logger.error("Test failed due to exception ", e);
+			Assert.fail("Exception occurred: " + e.getMessage());
 		}
+		logger.info("***END ACCOUNT REGISTER TEST***");
 	}
 
 }

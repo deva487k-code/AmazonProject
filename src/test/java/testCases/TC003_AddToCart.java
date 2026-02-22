@@ -6,7 +6,6 @@ import org.testng.annotations.Test;
 
 import base.BaseClass;
 import pageObjects.HomePage;
-import pageObjects.LoggedPage;
 import pageObjects.RegisterPage;
 import pageObjects.SearchSeleniumbook2;
 import pageObjects.SearchedPage;
@@ -16,20 +15,21 @@ public class TC003_AddToCart extends BaseClass {
 
 	@Test
 	public void AddToCart() {
+		logger.info("***STARTING ADD TO CART TEST***");
 		try {
 			HomePage hp = new HomePage(driver);
 			hp.clickRegisterLink();
 
 			RegisterPage rp = new RegisterPage(driver);
-			rp.setemail(pt.getProperty("email"));
+			rp.setEmail(pt.getProperty("email"));
 			rp.clickcontine();
 			Thread.sleep(5000);
 
 			SingInPage2 si = new SingInPage2(driver);
 			si.setpassword(pt.getProperty("password"));
 			si.clickSignin();
-			
-			//HomePage 
+			Thread.sleep(5000);
+			// HomePage
 			hp.enterSearchText("selenium with java");
 
 			SearchedPage sp = new SearchedPage(driver);
@@ -42,10 +42,10 @@ public class TC003_AddToCart extends BaseClass {
 			Assert.assertTrue(ssb.isCartConfirmationDisplayed());
 
 		} catch (Exception e) {
-			logger.error("test failed", e);
-			logger.debug("debug logs");
-			Assert.fail();
+			logger.error("Test failed due to exception ", e);
+			Assert.fail("Exception occurred: " + e.getMessage());
 		}
+		logger.info("***END ADD TO CART TEST***");
 
 	}
 
