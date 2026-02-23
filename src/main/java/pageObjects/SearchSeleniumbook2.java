@@ -20,12 +20,11 @@ public class SearchSeleniumbook2 extends BasePage {
 	WebElement addtocartbnt2;
 
 	public void clickAddToCart() {
-		addtocartbtn.click();
+		click(addtocartbtn);
 	}
 
 	public boolean isCartConfirmationDisplayed() {
-
-		return addtocartbnt2.isDisplayed();
+		return isDisplayed(addtocartbnt2);
 	}
 
 }

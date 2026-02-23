@@ -8,8 +8,8 @@ import base.BaseClass;
 import pageObjects.HomePage;
 import pageObjects.LoggedPage;
 import pageObjects.RegisterPage;
-import pageObjects.Registerpage2;
-import pageObjects.SingInPage2;
+import pageObjects.RegisterStep2;
+import pageObjects.SingInStep2;
 
 public class TC002_Login extends BaseClass {
 	@Test
@@ -24,7 +24,7 @@ public class TC002_Login extends BaseClass {
 			rp.clickcontine();
 			Thread.sleep(5000);
 			
-			SingInPage2 si = new SingInPage2(driver);
+			SingInStep2 si = new SingInStep2(driver);
 			si.setpassword(pt.getProperty("password"));
 			si.clickSignin();
 

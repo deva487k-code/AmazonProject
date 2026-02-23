@@ -6,9 +6,9 @@ import org.openqa.selenium.support.FindBy;
 
 import base.BasePage;
 
-public class Registerpage3 extends BasePage {
+public class RegisterStep3 extends BasePage {
 
-	public Registerpage3(WebDriver driver) {
+	public RegisterStep3(WebDriver driver) {
 		super(driver);
 		// TODO Auto-generated constructor stub
 	}
@@ -23,19 +23,19 @@ public class Registerpage3 extends BasePage {
 	WebElement btncontine;
 
 	public void setPhoneNumber(String phone) {
-		setnumber.sendKeys(phone);
+		type(setnumber,phone);
 	}
 
 	public void setName(String name) {
-		setname.sendKeys(name);
+		type(setname,name);
 	}
 
 	public void setPassword(String pwn) {
-		password.sendKeys(pwn);
+		type(password,pwn);
 	}
 
 	public void clickContinu() {
-		btncontine.click();
+		click(btncontine);
 	}
 
 }

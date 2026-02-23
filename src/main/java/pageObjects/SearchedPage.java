@@ -3,6 +3,7 @@ package pageObjects;
 import java.time.Duration;
 import java.util.Set;
 
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -22,20 +23,13 @@ public class SearchedPage extends BasePage {
 	WebElement dynamic;
 
 	public void Clickjavawithsele() {
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-		wait.until(ExpectedConditions.elementToBeClickable(dynamic)).click();
+		click(dynamic);
 	}
 
 	public void SwitchToNewWindow() {
-		String parentWindow = driver.getWindowHandle();
-		Set<String> allWindows = driver.getWindowHandles();
-
-		for (String window : allWindows) {
-			if (!window.equals(parentWindow)) {
-				driver.switchTo().window(window);
-				break;
-			}
-		}
-
+		//switchToNewWindow();
+		System.out.println(driver.getTitle());                //Amazon.in : selenium with java
+		switchToWindowByTitle("Selenium with Java – A Beginner’s Guide : Pallavi Sharma: Amazon.in: Books");
+		System.out.println(driver.getTitle());                //Selenium with Java – A Beginner’s Guide : Pallavi Sharma: Amazon.in: Books
 	}
 }

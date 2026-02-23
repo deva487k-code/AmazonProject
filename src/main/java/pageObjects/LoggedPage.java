@@ -17,20 +17,11 @@ public class LoggedPage extends BasePage {
 	WebElement textdeva;
 
 	public String getTextdeva() {
-		try {
-			return textdeva.getText();
-		} catch (Exception e) {
-			return e.getMessage();
-		}
+		return getText(textdeva);
 	}
 
 	public boolean isMyAccExist() {
-		try {
-			return textdeva.isDisplayed();
-		} catch (Exception e) {
-			return false;
-		}
-
+		return isDisplayed(textdeva);
 	}
 
 }

@@ -6,10 +6,10 @@ import org.testng.annotations.Test;
 import base.BaseClass;
 import pageObjects.HomePage;
 import pageObjects.RegisterPage;
-import pageObjects.Registerpage2;
-import pageObjects.Registerpage3;
+import pageObjects.RegisterStep2;
+import pageObjects.RegisterStep3;
 
-public class TC001_AccountRegisration extends BaseClass {
+public class TC001_AccountRegistration extends BaseClass {
 
 	@Test
 	public void verifyregister() {
@@ -22,10 +22,10 @@ public class TC001_AccountRegisration extends BaseClass {
 			rp.setEmail(pt.getProperty("Remail"));
 			rp.clickcontine();
 
-			Registerpage2 rp2 = new Registerpage2(driver);
+			RegisterStep2 rp2 = new RegisterStep2(driver);
 			rp2.clickProceedToCrete();
 
-			Registerpage3 rp3 = new Registerpage3(driver);
+			RegisterStep3 rp3 = new RegisterStep3(driver);
 			rp3.setPhoneNumber(pt.getProperty("phone"));
 			rp3.setName("deva");
 			rp3.setPassword(pt.getProperty("Rpassword"));

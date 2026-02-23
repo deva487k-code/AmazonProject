@@ -29,6 +29,8 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 
+import pageObjects.HomePage;
+
 public class BaseClass {
 
 	public static WebDriver driver;
@@ -102,18 +104,18 @@ public class BaseClass {
 			}
 		}
 		driver.manage().deleteAllCookies();
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+		// driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 		driver.manage().window().maximize();
 //		driver.get(pt.getProperty("url"));
 //		System.out.println("after launching the browser");
 	}
-	
+
 	@BeforeMethod
 	public void driverlaunch() {
 		driver.get(pt.getProperty("url"));
 		System.out.println("after launching the browser");
 	}
-	
+
 	@AfterClass(groups = { "sanity", "regression", "master" })
 	public void teardown() throws InterruptedException {
 		Thread.sleep(2000);

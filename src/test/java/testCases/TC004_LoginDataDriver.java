@@ -7,7 +7,7 @@ import base.BaseClass;
 import pageObjects.HomePage;
 import pageObjects.LoggedPage;
 import pageObjects.RegisterPage;
-import pageObjects.SingInPage2;
+import pageObjects.SingInStep2;
 import utilities.DataProviders;
 
 public class TC004_LoginDataDriver extends BaseClass {
@@ -29,7 +29,7 @@ public class TC004_LoginDataDriver extends BaseClass {
 
 			if (flow == RegisterPage.NextPage.PASSWORD_PAGE) {
 
-				SingInPage2 si = new SingInPage2(driver);
+				SingInStep2 si = new SingInStep2(driver);
 				si.login(password);
 
 				LoggedPage lp = new LoggedPage(driver);

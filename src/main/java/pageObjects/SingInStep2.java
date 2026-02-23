@@ -11,9 +11,9 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import base.BasePage;
 
-public class SingInPage2 extends BasePage {
+public class SingInStep2 extends BasePage {
 
-	public SingInPage2(WebDriver driver) {
+	public SingInStep2(WebDriver driver) {
 		super(driver);
 		// TODO Auto-generated constructor stub
 	}
@@ -23,21 +23,18 @@ public class SingInPage2 extends BasePage {
 
 	@FindBy(xpath = "//*[@id=\"signInSubmit\"]")
 	WebElement clicksignin;
-	
 
 	public void setpassword(String pass) {
-		password.sendKeys(pass);
+		type(password, pass);
 	}
 
 	public void clickSignin() {
-		clicksignin.click();
+		click(clicksignin);
 	}
 
 	public void login(String pwd) {
-	    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(8));
-	    wait.until(ExpectedConditions.visibilityOf(password));
-	    password.sendKeys(pwd);
-	    clicksignin.click();
+		type(password, pwd);
+		click(clicksignin);
 	}
-	
-	}
+
+}

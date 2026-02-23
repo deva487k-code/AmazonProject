@@ -9,7 +9,7 @@ import pageObjects.HomePage;
 import pageObjects.RegisterPage;
 import pageObjects.SearchSeleniumbook2;
 import pageObjects.SearchedPage;
-import pageObjects.SingInPage2;
+import pageObjects.SingInStep2;
 
 public class TC003_AddToCart extends BaseClass {
 
@@ -25,7 +25,7 @@ public class TC003_AddToCart extends BaseClass {
 			rp.clickcontine();
 			Thread.sleep(5000);
 
-			SingInPage2 si = new SingInPage2(driver);
+			SingInStep2 si = new SingInStep2(driver);
 			si.setpassword(pt.getProperty("password"));
 			si.clickSignin();
 			Thread.sleep(5000);

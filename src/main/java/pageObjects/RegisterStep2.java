@@ -7,18 +7,18 @@ import org.openqa.selenium.support.FindBy;
 import base.BaseClass;
 import base.BasePage;
 
-public class Registerpage2 extends BasePage {
+public class RegisterStep2 extends BasePage {
 
 	@FindBy(xpath = "//*[@id=\"intention-submit-button\"]/span/input")
 	WebElement clkregister;
 
-	public Registerpage2(WebDriver driver) {
+	public RegisterStep2(WebDriver driver) {
 		// TODO Auto-generated constructor stub
 		super(driver);
 	}
 
 	public void clickProceedToCrete() {
-		clkregister.click();
+		click(clkregister);
 	}
 
 }

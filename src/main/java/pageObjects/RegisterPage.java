@@ -21,31 +21,29 @@ public class RegisterPage extends BasePage {
 	WebElement emailTxt;
 	@FindBy(xpath = "//*[@id=\"continue\"]/span/input")
 	WebElement continueBtn;
-	
-	    public enum NextPage {
-	        PASSWORD_PAGE,
-	        SAME_PAGE
-	    }
+	@FindBy(id = "ap_password")
+	WebElement passwordTxt;
 
-	    public void setEmail(String email) {
-	        emailTxt.clear();
-	        emailTxt.sendKeys(email);
-	    }
-	   public void clickcontine() {
-		   continueBtn.click();
-	   }
-	    
-	    
-	   public NextPage submitEmail() {
-
-		    continueBtn.click();
-		    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-
-		    try {
-		        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("ap_password")));
-		        return NextPage.PASSWORD_PAGE;
-		    } catch (Exception e) {
-		        return NextPage.SAME_PAGE;
-		    }
-		}
+	public enum NextPage {
+		PASSWORD_PAGE, SAME_PAGE
 	}
+
+	public void setEmail(String email) {
+		type(emailTxt, email);
+	}
+
+	public void clickcontine() {
+		click(continueBtn);
+	}
+
+	public NextPage submitEmail() {
+	    click(continueBtn);
+
+	    if (isVisible(passwordTxt, 5)) {        //5 is time 
+	        return NextPage.PASSWORD_PAGE;
+	    } else {
+	        return NextPage.SAME_PAGE;
+	    }
+	}
+
+}
