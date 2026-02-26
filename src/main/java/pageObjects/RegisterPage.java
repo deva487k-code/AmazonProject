@@ -23,6 +23,8 @@ public class RegisterPage extends BasePage {
 	WebElement continueBtn;
 	@FindBy(id = "ap_password")
 	WebElement passwordTxt;
+	@FindBy(xpath = "//div[contains(@class,'a-alert-content') and contains(text(),'Enter your mobile number')]")
+	WebElement invalidAlert;
 
 	public enum NextPage {
 		PASSWORD_PAGE, SAME_PAGE
@@ -37,13 +39,17 @@ public class RegisterPage extends BasePage {
 	}
 
 	public NextPage submitEmail() {
-	    click(continueBtn);
+		click(continueBtn);
 
-	    if (isVisible(passwordTxt, 5)) {        //5 is time 
-	        return NextPage.PASSWORD_PAGE;
-	    } else {
-	        return NextPage.SAME_PAGE;
-	    }
+		if (isVisible(passwordTxt, 5)) { // 5 is time
+			return NextPage.PASSWORD_PAGE;
+		} else {
+			return NextPage.SAME_PAGE;
+		}
+	}
+	
+	public boolean isInvalidAlertPresent() {
+		return isDisplayed(invalidAlert);
 	}
 
 }

@@ -23,6 +23,9 @@ public class SingInStep2 extends BasePage {
 
 	@FindBy(xpath = "//*[@id=\"signInSubmit\"]")
 	WebElement clicksignin;
+	
+	@FindBy(xpath = "//a[@id=\"auth-fpp-link-bottom\"]")
+	WebElement forgetpwnlink;
 
 	public void setpassword(String pass) {
 		type(password, pass);
@@ -35,6 +38,10 @@ public class SingInStep2 extends BasePage {
 	public void login(String pwd) {
 		type(password, pwd);
 		click(clicksignin);
+	}
+	
+	public void clickForgetPasswordLink() {
+		click(forgetpwnlink);
 	}
 
 }
